@@ -1,0 +1,43 @@
+﻿@{
+    ViewBag.Title = "Select Products and Subproducts";
+}
+
+<h2>Select Products and Subproducts</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="form-group">
+        @Html.Label("Product", htmlAttributes: new { @class = "control-label" })
+        @Html.DropDownList("productId", new SelectList(Model.Products, "ID", "Name"), "Select Product", htmlAttributes: new { @class = "form-control", id = "productId" })
+    </div>
+
+    <div class="form-group">
+        @Html.Label("Subproduct", htmlAttributes: new { @class = "control-label" })
+        @Html.DropDownList("subProductId", Enumerable.Empty<SelectListItem>(), "Select Subproduct", htmlAttributes: new { @class = "form-control", id = "subProductId" })
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Submit" class="btn btn-primary" />
+    </div>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#productId').change(function () {
+                var selectedProductId = $(this).val();
+                $.ajax({
+                    url: '@Url.Action("GetSubProducts", "Dashboard")',
+                    type: 'GET',
+                    data: { productId: selectedProductId },
+                    success: function (data) {
+                        $('#subProductId').empty();
+                        $.each(data, function (index, item) {
+                            $('#subProductId').append($('<option>').text(item.Text).attr('value', item.Value));
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

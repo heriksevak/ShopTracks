@@ -1,0 +1,539 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ShopTrackDatabaseModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CompanyPayments">
+          <Key>
+            <PropertyRef Name="PaymentID" />
+          </Key>
+          <Property Name="PaymentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CompanyName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="DueDate" Type="date" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="PaymentMethod" Type="nvarchar" MaxLength="50" />
+          <Property Name="Notes" Type="nvarchar(max)" />
+          <Property Name="UserID" Type="int" />
+        </EntityType>
+        <EntityType Name="PendingPayments">
+          <Key>
+            <PropertyRef Name="PaymentID" />
+          </Key>
+          <Property Name="PaymentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerName" Type="varchar" MaxLength="100" />
+          <Property Name="Amount" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="DueDate" Type="date" />
+          <Property Name="Status" Type="varchar" MaxLength="20" />
+          <Property Name="PaymentMethod" Type="varchar" MaxLength="50" />
+          <Property Name="Notes" Type="text" />
+          <Property Name="UserID" Type="int" />
+        </EntityType>
+        <EntityType Name="Products">
+          <Key>
+            <PropertyRef Name="ProductID" />
+          </Key>
+          <Property Name="ProductID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductName" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="UserID" Type="int" />
+        </EntityType>
+        <EntityType Name="SubProducts">
+          <Key>
+            <PropertyRef Name="SubProductID" />
+          </Key>
+          <Property Name="SubProductID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductID" Type="int" />
+          <Property Name="SubProductName" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="Quantity" Type="int" Nullable="false" />
+          <Property Name="UserID" Type="int" />
+        </EntityType>
+        <EntityType Name="tblEntrySystem">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductID" Type="int" />
+          <Property Name="SubProductID" Type="int" />
+          <Property Name="PurchasePrice" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SellingPrice" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UserAccounts">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmailAddress" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="Password" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="ConfirmPassword" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="ShopName" Type="varchar" MaxLength="255" />
+          <Property Name="ContactInformation" Type="varchar" MaxLength="255" />
+          <Property Name="SecurityAnswer" Type="varchar" MaxLength="255" />
+        </EntityType>
+        <Association Name="FK__CompanyPa__UserI__4F47C5E3">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="0..1" />
+          <End Role="CompanyPayments" Type="Self.CompanyPayments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="CompanyPayments">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SubProduc__Produ__04E4BC85">
+          <End Role="Products" Type="Self.Products" Multiplicity="0..1" />
+          <End Role="SubProducts" Type="Self.SubProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="SubProducts">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_UserAccount">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="0..1" />
+          <End Role="Products" Type="Self.Products" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Products">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SubProducts_UserAccount">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="0..1" />
+          <End Role="SubProducts" Type="Self.SubProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="SubProducts">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblEntrySystem_ProductID">
+          <End Role="Products" Type="Self.Products" Multiplicity="0..1" />
+          <End Role="tblEntrySystem" Type="Self.tblEntrySystem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="tblEntrySystem">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblEntrySystem_SubProductID">
+          <End Role="SubProducts" Type="Self.SubProducts" Multiplicity="0..1" />
+          <End Role="tblEntrySystem" Type="Self.tblEntrySystem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SubProducts">
+              <PropertyRef Name="SubProductID" />
+            </Principal>
+            <Dependent Role="tblEntrySystem">
+              <PropertyRef Name="SubProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblEntrySystem_UserID">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="0..1" />
+          <End Role="tblEntrySystem" Type="Self.tblEntrySystem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblEntrySystem">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserAccounts_UserID">
+          <End Role="UserAccounts" Type="Self.UserAccounts" Multiplicity="0..1" />
+          <End Role="PendingPayments" Type="Self.PendingPayments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="PendingPayments">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ShopTrackDatabaseModelStoreContainer">
+          <EntitySet Name="CompanyPayments" EntityType="Self.CompanyPayments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PendingPayments" EntityType="Self.PendingPayments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Products" EntityType="Self.Products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SubProducts" EntityType="Self.SubProducts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblEntrySystem" EntityType="Self.tblEntrySystem" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserAccounts" EntityType="Self.UserAccounts" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__CompanyPa__UserI__4F47C5E3" Association="Self.FK__CompanyPa__UserI__4F47C5E3">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="CompanyPayments" EntitySet="CompanyPayments" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SubProduc__Produ__04E4BC85" Association="Self.FK__SubProduc__Produ__04E4BC85">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="SubProducts" EntitySet="SubProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_UserAccount" Association="Self.FK_Products_UserAccount">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="Products" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SubProducts_UserAccount" Association="Self.FK_SubProducts_UserAccount">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="SubProducts" EntitySet="SubProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblEntrySystem_ProductID" Association="Self.FK_tblEntrySystem_ProductID">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="tblEntrySystem" EntitySet="tblEntrySystem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblEntrySystem_SubProductID" Association="Self.FK_tblEntrySystem_SubProductID">
+            <End Role="SubProducts" EntitySet="SubProducts" />
+            <End Role="tblEntrySystem" EntitySet="tblEntrySystem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblEntrySystem_UserID" Association="Self.FK_tblEntrySystem_UserID">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="tblEntrySystem" EntitySet="tblEntrySystem" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserAccounts_UserID" Association="Self.FK_UserAccounts_UserID">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="PendingPayments" EntitySet="PendingPayments" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ShopTrackDatabaseModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="ProductID" />
+          </Key>
+          <Property Name="ProductID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UserID" Type="Int32" />
+          <NavigationProperty Name="SubProducts" Relationship="Self.FK__SubProduc__Produ__04E4BC85" FromRole="Products" ToRole="SubProducts" />
+          <NavigationProperty Name="UserAccount" Relationship="Self.FK_Products_UserAccount" FromRole="Products" ToRole="UserAccounts" />
+          <NavigationProperty Name="tblEntrySystems" Relationship="Self.FK_tblEntrySystem_ProductID" FromRole="Products" ToRole="tblEntrySystem" />
+        </EntityType>
+        <EntityType Name="SubProduct">
+          <Key>
+            <PropertyRef Name="SubProductID" />
+          </Key>
+          <Property Name="SubProductID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductID" Type="Int32" />
+          <Property Name="SubProductName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <Property Name="UserID" Type="Int32" />
+          <NavigationProperty Name="Product" Relationship="Self.FK__SubProduc__Produ__04E4BC85" FromRole="SubProducts" ToRole="Products" />
+          <NavigationProperty Name="UserAccount" Relationship="Self.FK_SubProducts_UserAccount" FromRole="SubProducts" ToRole="UserAccounts" />
+          <NavigationProperty Name="tblEntrySystems" Relationship="Self.FK_tblEntrySystem_SubProductID" FromRole="SubProducts" ToRole="tblEntrySystem" />
+        </EntityType>
+        <EntityType Name="tblEntrySystem">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductID" Type="Int32" />
+          <Property Name="SubProductID" Type="Int32" />
+          <Property Name="PurchasePrice" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SellingPrice" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Product" Relationship="Self.FK_tblEntrySystem_ProductID" FromRole="tblEntrySystem" ToRole="Products" />
+          <NavigationProperty Name="SubProduct" Relationship="Self.FK_tblEntrySystem_SubProductID" FromRole="tblEntrySystem" ToRole="SubProducts" />
+          <NavigationProperty Name="UserAccount" Relationship="Self.FK_tblEntrySystem_UserID" FromRole="tblEntrySystem" ToRole="UserAccounts" />
+        </EntityType>
+        <EntityType Name="UserAccount">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmailAddress" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ConfirmPassword" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ShopName" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="ContactInformation" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="SecurityAnswer" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Products" Relationship="Self.FK_Products_UserAccount" FromRole="UserAccounts" ToRole="Products" />
+          <NavigationProperty Name="SubProducts" Relationship="Self.FK_SubProducts_UserAccount" FromRole="UserAccounts" ToRole="SubProducts" />
+          <NavigationProperty Name="tblEntrySystems" Relationship="Self.FK_tblEntrySystem_UserID" FromRole="UserAccounts" ToRole="tblEntrySystem" />
+          <NavigationProperty Name="PendingPayments" Relationship="ShopTrackDatabaseModel.FK_UserAccounts_UserID" FromRole="UserAccount" ToRole="PendingPayment" />
+          <NavigationProperty Name="CompanyPayments" Relationship="ShopTrackDatabaseModel.FK__CompanyPa__UserI__4F47C5E3" FromRole="UserAccount" ToRole="CompanyPayment" />
+        </EntityType>
+        <Association Name="FK__SubProduc__Produ__04E4BC85">
+          <End Role="Products" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="SubProducts" Type="Self.SubProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="SubProducts">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products_UserAccount">
+          <End Role="UserAccounts" Type="Self.UserAccount" Multiplicity="0..1" />
+          <End Role="Products" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="Products">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblEntrySystem_ProductID">
+          <End Role="Products" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="tblEntrySystem" Type="Self.tblEntrySystem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="tblEntrySystem">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SubProducts_UserAccount">
+          <End Role="UserAccounts" Type="Self.UserAccount" Multiplicity="0..1" />
+          <End Role="SubProducts" Type="Self.SubProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="SubProducts">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblEntrySystem_SubProductID">
+          <End Role="SubProducts" Type="Self.SubProduct" Multiplicity="0..1" />
+          <End Role="tblEntrySystem" Type="Self.tblEntrySystem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SubProducts">
+              <PropertyRef Name="SubProductID" />
+            </Principal>
+            <Dependent Role="tblEntrySystem">
+              <PropertyRef Name="SubProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblEntrySystem_UserID">
+          <End Role="UserAccounts" Type="Self.UserAccount" Multiplicity="0..1" />
+          <End Role="tblEntrySystem" Type="Self.tblEntrySystem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccounts">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="tblEntrySystem">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ShopTrackDatabaseEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Products" EntityType="Self.Product" />
+          <EntitySet Name="SubProducts" EntityType="Self.SubProduct" />
+          <EntitySet Name="tblEntrySystems" EntityType="Self.tblEntrySystem" />
+          <EntitySet Name="UserAccounts" EntityType="Self.UserAccount" />
+          <AssociationSet Name="FK__SubProduc__Produ__04E4BC85" Association="Self.FK__SubProduc__Produ__04E4BC85">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="SubProducts" EntitySet="SubProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products_UserAccount" Association="Self.FK_Products_UserAccount">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="Products" EntitySet="Products" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblEntrySystem_ProductID" Association="Self.FK_tblEntrySystem_ProductID">
+            <End Role="Products" EntitySet="Products" />
+            <End Role="tblEntrySystem" EntitySet="tblEntrySystems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SubProducts_UserAccount" Association="Self.FK_SubProducts_UserAccount">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="SubProducts" EntitySet="SubProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblEntrySystem_SubProductID" Association="Self.FK_tblEntrySystem_SubProductID">
+            <End Role="SubProducts" EntitySet="SubProducts" />
+            <End Role="tblEntrySystem" EntitySet="tblEntrySystems" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblEntrySystem_UserID" Association="Self.FK_tblEntrySystem_UserID">
+            <End Role="UserAccounts" EntitySet="UserAccounts" />
+            <End Role="tblEntrySystem" EntitySet="tblEntrySystems" />
+          </AssociationSet>
+          <EntitySet Name="PendingPayments" EntityType="ShopTrackDatabaseModel.PendingPayment" />
+          <AssociationSet Name="FK_UserAccounts_UserID" Association="ShopTrackDatabaseModel.FK_UserAccounts_UserID">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="PendingPayment" EntitySet="PendingPayments" />
+          </AssociationSet>
+          <EntitySet Name="CompanyPayments" EntityType="ShopTrackDatabaseModel.CompanyPayment" />
+          <AssociationSet Name="FK__CompanyPa__UserI__4F47C5E3" Association="ShopTrackDatabaseModel.FK__CompanyPa__UserI__4F47C5E3">
+            <End Role="UserAccount" EntitySet="UserAccounts" />
+            <End Role="CompanyPayment" EntitySet="CompanyPayments" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="PendingPayment">
+          <Key>
+            <PropertyRef Name="PaymentID" />
+          </Key>
+          <Property Name="PaymentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DueDate" Type="DateTime" Precision="0" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="UserID" Type="Int32" />
+          <NavigationProperty Name="UserAccount" Relationship="ShopTrackDatabaseModel.FK_UserAccounts_UserID" FromRole="PendingPayment" ToRole="UserAccount" />
+        </EntityType>
+        <Association Name="FK_UserAccounts_UserID">
+          <End Type="ShopTrackDatabaseModel.UserAccount" Role="UserAccount" Multiplicity="0..1" />
+          <End Type="ShopTrackDatabaseModel.PendingPayment" Role="PendingPayment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="PendingPayment">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CompanyPayment">
+          <Key>
+            <PropertyRef Name="PaymentID" />
+          </Key>
+          <Property Name="PaymentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CompanyName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DueDate" Type="DateTime" Precision="0" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="UserID" Type="Int32" />
+          <NavigationProperty Name="UserAccount" Relationship="ShopTrackDatabaseModel.FK__CompanyPa__UserI__4F47C5E3" FromRole="CompanyPayment" ToRole="UserAccount" />
+        </EntityType>
+        <Association Name="FK__CompanyPa__UserI__4F47C5E3">
+          <End Type="ShopTrackDatabaseModel.UserAccount" Role="UserAccount" Multiplicity="0..1" />
+          <End Type="ShopTrackDatabaseModel.CompanyPayment" Role="CompanyPayment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserAccount">
+              <PropertyRef Name="UserID" />
+            </Principal>
+            <Dependent Role="CompanyPayment">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ShopTrackDatabaseModelStoreContainer" CdmEntityContainer="ShopTrackDatabaseEntities">
+          <EntitySetMapping Name="Products">
+            <EntityTypeMapping TypeName="ShopTrackDatabaseModel.Product">
+              <MappingFragment StoreEntitySet="Products">
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SubProducts">
+            <EntityTypeMapping TypeName="ShopTrackDatabaseModel.SubProduct">
+              <MappingFragment StoreEntitySet="SubProducts">
+                <ScalarProperty Name="SubProductID" ColumnName="SubProductID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="SubProductName" ColumnName="SubProductName" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblEntrySystems">
+            <EntityTypeMapping TypeName="ShopTrackDatabaseModel.tblEntrySystem">
+              <MappingFragment StoreEntitySet="tblEntrySystem">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="SubProductID" ColumnName="SubProductID" />
+                <ScalarProperty Name="PurchasePrice" ColumnName="PurchasePrice" />
+                <ScalarProperty Name="SellingPrice" ColumnName="SellingPrice" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserAccounts">
+            <EntityTypeMapping TypeName="ShopTrackDatabaseModel.UserAccount">
+              <MappingFragment StoreEntitySet="UserAccounts">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="EmailAddress" ColumnName="EmailAddress" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="ConfirmPassword" ColumnName="ConfirmPassword" />
+                <ScalarProperty Name="ShopName" ColumnName="ShopName" />
+                <ScalarProperty Name="ContactInformation" ColumnName="ContactInformation" />
+                <ScalarProperty Name="SecurityAnswer" ColumnName="SecurityAnswer" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PendingPayments">
+            <EntityTypeMapping TypeName="ShopTrackDatabaseModel.PendingPayment">
+              <MappingFragment StoreEntitySet="PendingPayments">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CompanyPayments">
+            <EntityTypeMapping TypeName="ShopTrackDatabaseModel.CompanyPayment">
+              <MappingFragment StoreEntitySet="CompanyPayments">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="PaymentMethod" ColumnName="PaymentMethod" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+                <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

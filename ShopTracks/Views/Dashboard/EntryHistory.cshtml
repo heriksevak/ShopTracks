@@ -1,0 +1,119 @@
+﻿@model List<ShopTracks.Models.tblEntrySystem>
+
+@{
+    ViewBag.Title = "Entry History";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            background-color: #F4F5F7;
+        }
+        .container {
+            padding-top: 50px;
+            padding-left: 70px;
+
+        }
+        .table {
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        }
+
+        .table th,
+        .table td {
+            font-size: 16px; /* Increased font size */
+
+        }
+
+        .pagination {
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .card {
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        }
+
+            .pagination .page-item.active .page-link {
+                background-color: #007bff;
+                border-color: #007bff;
+                color: #fff; /* Added text color for active page */
+            }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <table class="table">
+            <thead class="thead-dark">
+                <!-- Added Bootstrap class for dark header -->
+                <tr>
+                    <th>Product Name</th>
+                    <th>Subproduct Name</th>
+                    <th>Purchase Price</th>
+                    <th>Selling Price</th>
+                    <th>Created Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var entrySystem in Model)
+                {
+                    <tr>
+                        <td>@entrySystem.Product.ProductName</td>
+                        <td>@entrySystem.SubProduct.SubProductName</td>
+                        <td>@entrySystem.PurchasePrice</td>
+                        <td>@entrySystem.SellingPrice</td>
+                        <td>@entrySystem.CreatedDate</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" style="font-size: 1.1rem;">Total Purchase Price</h5>
+                        <p class="card-text" style="font-size: 1.1rem;">@ViewBag.TotalPurchasePrice</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" style="font-size: 1.1rem;">Total Selling Price</h5>
+                        <p class="card-text" style="font-size: 1.1rem;">@ViewBag.TotalSellingPrice</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" style="font-size: 1.1rem;">Total Profit</h5>
+                        <p class="card-text" style="font-size: 1.1rem;">@ViewBag.TotalProfit</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mt-3">
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination justify-content-end">
+                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                        {
+                            <li class="page-item @(ViewBag.PageNumber == i ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("EntryHistory", new { page = i })">@i</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</body>
+</html>

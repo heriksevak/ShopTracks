@@ -1,0 +1,93 @@
+﻿@model IEnumerable<ShopTracks.Models.CompanyPayment>
+
+@{
+    ViewBag.Title = "PendingCompanyMoneyView";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        /* Custom styles */
+        body {
+            background-color: #F4F5F7;
+        }
+
+        .container {
+            padding-top: 50px;
+            padding-left: 70px;
+        }
+
+        .table {
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        }
+
+            .table th,
+            .table td {
+                font-size: 16px; /* Increased font size */
+            }
+
+        .pagination {
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .card {
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: #fff; /* Added text color for active page */
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <table class="table">
+            <thead class="thead-dark">
+                <!-- Added Bootstrap class for dark header -->
+                <tr>
+                    <th>Company Name</th>
+                    <th>Amount</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Payment Method</th>
+                    <th>Notes</th>
+                    <th>Action</th> <!-- Add Action column -->
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var payment in Model)
+                {
+                    <tr>
+                        <td>@payment.CompanyName</td>
+                        <td>@payment.Amount</td>
+                        <td>@(payment.DueDate?.ToShortDateString() ?? "Not specified")</td>
+                        <td>@payment.Status</td>
+                        <td>@payment.PaymentMethod</td>
+                        <td>@payment.Notes</td>
+                        <td>
+                            <a href="@Url.Action("EditCompnanyMoney", "Dashboard", new { id = payment.PaymentID })">
+                                <i class="fa fa-pencil"></i> <!-- Edit icon -->
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</body>
+</html>

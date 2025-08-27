@@ -1,0 +1,632 @@
+﻿@model ShopTracks.Models.UserAccount
+
+@{
+    ViewBag.Title = "Registration";
+}
+
+@{
+    Layout = null;
+}
+
+
+<html>
+<head>
+
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+
+    <style>
+        body {
+            background: linear-gradient(#141e30, #243b55);
+        }
+
+
+        .register {
+            background: rgba(0,0,0,.5);
+            margin-top: 3%;
+            padding: 3%;
+            box-sizing: border-box;
+            box-shadow: 0 15px 25px rgba(0,0,0,.6);
+            border-radius: 10px;
+        }
+
+        .register-left {
+            text-align: center;
+            color: #fff;
+        }
+
+            .register-left input {
+                border: none;
+                border-radius: 1.5rem;
+                padding: 2%;
+                width: 60%;
+                background: #F4F5F7;
+                font-weight: bold;
+                color: #383d41;
+                margin-top: 30%;
+                margin-bottom: 3%;
+                cursor: pointer;
+            }
+
+        .register-right {
+            background: #F4F5F7;
+            border-top-left-radius: 10% 50%;
+            border-bottom-left-radius: 10% 50%;
+        }
+
+        .LogoOne img {
+            width: 70px; /* Adjust the size as needed */
+        }
+
+        .LogoTwo img {
+            width: 170px;
+        }
+
+        .LogoOne {
+            position: relative;
+            top: 70px;
+            left: 0;
+            animation: spinner 5s infinite linear;
+        }
+
+        .LogoTwo {
+            position: relative;
+            z-index: 1; /* Ensures LogoTwo appears above LogoOne */
+        }
+
+        .Logo {
+            animation: moveUpDown 4s infinite linear;
+        }
+
+        @@keyframes spinner {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @@keyframes moveUpDown {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-50px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+
+
+
+
+        .register-left p {
+            font-weight: lighter;
+            padding: 12%;
+            margin-top: -9%;
+        }
+
+        .register .register-form {
+            padding: 10%;
+            margin-top: 10%;
+        }
+
+        /*        .btnRegister {
+            float: right;
+            margin-top: 10%;
+            border: none;
+            border-radius: 1.5rem;
+            padding: 2%;
+            background: #0062cc;
+            color: #fff;
+            font-weight: 600;
+            width: 50%;
+            cursor: pointer;
+        }*/
+
+        .register .nav-tabs {
+            margin-top: 3%;
+            border: none;
+            background: #0062cc;
+            border-radius: 1.5rem;
+            width: 28%;
+            float: right;
+        }
+
+            .register .nav-tabs .nav-link {
+                padding: 2%;
+                height: 34px;
+                font-weight: 600;
+                color: #fff;
+                border-top-right-radius: 1.5rem;
+                border-bottom-right-radius: 1.5rem;
+            }
+
+                .register .nav-tabs .nav-link:hover {
+                    border: none;
+                }
+
+                .register .nav-tabs .nav-link.active {
+                    width: 100px;
+                    color: #0062cc;
+                    border: 2px solid #0062cc;
+                    border-top-left-radius: 1.5rem;
+                    border-bottom-left-radius: 1.5rem;
+                }
+
+        .register-heading {
+            text-align: center;
+            margin-top: 8%;
+            margin-bottom: -15%;
+            color: #495057;
+        }
+
+        p {
+            margin-bottom: 0;
+        }
+
+
+        #togglePassword {
+            display: none; /* Initially hide the eye icon */
+            background-color: white; /* Set background color to white */
+        }
+
+        .form-control {
+            border: none;
+            box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+            border-radius: 10px;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 12px;
+        }
+
+        a {
+            position: relative;
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: black;
+            color: #fff;
+            font-size: 16px;
+            text-decoration: none;
+            text-transform: uppercase;
+            overflow: hidden;
+            transition: .5s;
+            letter-spacing: 4px
+        }
+
+            a:hover {
+                text-decoration: none;
+                background: #0984e3;
+                color: #fff;
+                border-radius: 5px;
+                box-shadow: 0 0 5px #0984e3, 0 0 25px #0984e3, 0 0 50px #0984e3, 0 0 100px #0984e3;
+            }
+
+            a span {
+                position: absolute;
+                display: block;
+            }
+
+                a span:nth-child(1) {
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 2px;
+                    background: linear-gradient(90deg, transparent, #0984e3);
+                    animation: btn-anim1 1s linear infinite;
+                }
+
+        @@keyframes btn-anim1 {
+            0% {
+                left: -100%;
+            }
+
+            50%, 100% {
+                left: 100%;
+            }
+        }
+
+        a span:nth-child(2) {
+            top: -100%;
+            right: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, #0984e3);
+            animation: btn-anim2 1s linear infinite;
+            animation-delay: .25s
+        }
+
+        @@keyframes btn-anim2 {
+            0% {
+                top: -100%;
+            }
+
+            50%, 100% {
+                top: 100%;
+            }
+        }
+
+        a span:nth-child(3) {
+            bottom: 0;
+            right: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(270deg, transparent, #0984e3);
+            animation: btn-anim3 1s linear infinite;
+            animation-delay: .5s
+        }
+
+        @@keyframes btn-anim3 {
+            0% {
+                right: -100%;
+            }
+
+            50%, 100% {
+                right: 100%;
+            }
+        }
+
+        a span:nth-child(4) {
+            bottom: -100%;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(360deg, transparent, #0984e3);
+            animation: btn-anim4 1s linear infinite;
+            animation-delay: .75s
+        }
+
+        @@keyframes btn-anim4 {
+            0% {
+                bottom: -100%;
+            }
+
+            50%, 100% {
+                bottom: 100%;
+            }
+        }
+
+        .btnRegister .btn {
+            position: relative;
+            top: 25px;
+            float: right;
+            padding: 10px 20px;
+            background-color: black;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            text-decoration: none;
+            text-transform: uppercase;
+            overflow: hidden;
+            transition: .5s;
+            letter-spacing: 4px
+        }
+
+        .btn:hover {
+            text-decoration: none;
+            background: #0984e3;
+            border: none;
+            color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 5px #0984e3, 0 0 25px #0984e3, 0 0 50px #0984e3, 0 0 100px #0984e3;
+        }
+    </style>
+
+</head>
+<body>
+    @using (Html.BeginForm("Register", "Registration", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+
+        <div class="container register">
+            <div class="row">
+                <div class="col-md-3 register-left">
+                    <div class="Logo">
+                        <div class="LogoOne">
+                            <img src="~/Logo/Logo2.png" />
+                        </div>
+                        <div class="LogoTwo">
+                            <img src="~/Logo/Logo1.png" />
+                        </div>
+                    </div>
+                    <h3>Welcome</h3>
+                    <p>You are 30 seconds away from reducing your extra work!</p>
+                    @*<a href="@Url.Action("Index", "Login")" class="btn btn-primary">Login</a>*@
+                    <a href="@Url.Action("Index", "Login")">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        Login
+                    </a>
+                </div>
+                <div class="col-md-9 register-right">
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                            <h3 class="register-heading">Register as a Owner</h3>
+                            <div class="row register-form">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <p>Shop Name</p>
+                                        @Html.TextBox("shopName", null, new { @class = "form-control", id = "shopName" })
+                                    </div>
+                                    <div class="form-group">
+                                        <p>Password</p>
+                                        <div class="input-group">
+                                            @Html.Password("Password", null, new { @class = "form-control", id = "password" })
+                                            <div class="input-group-append">
+                                                <span class="input-group-text" style="background-color:white; border:none;">
+                                                    <i class="fa fa-eye-slash" id="togglePassword"></i>
+                                                </span>
+                                            </div>
+                                            <span id="passwordError" class="text-danger"></span>
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <p>Confirm Password</p>
+                                        <div class="input-group">
+                                            @Html.Password("confirmPassword", null, new { @class = "form-control", id = "confirmPassword" })
+                                            <div class="input-group-append">
+                                                <span class="input-group-text" style="background-color:white; border:none;">
+                                                    <i class="fa fa-eye-slash" id="toggleconfirmPassword"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <span id="confirmPasswordError" class="text-danger" style="display: none;">Password do not match.</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <p>Email</p>
+                                        @Html.TextBox("emailAddress", null, new { @class = "form-control", id = "emailAddress" })
+                                        <span id="emailError" class="text-danger" style="display: none;">Please enter a valid email address.</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <p>Contact No.</p>
+                                        @Html.TextBox("contactInformation", null, new { @class = "form-control", oninput = "validatePhoneNumber(this)" })
+                                        <span id="contactError" style="color: red; display: none;">Please enter a valid phone number.</span>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <p>Security Question: Favourite Colour?</p>
+                                        @Html.TextBox("securityAnswer", null, new { @class = "form-control" })
+                                    </div>
+                                    <div class="btnRegister">
+                                        <input type="submit" class="btn" value="Register" />
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    }
+
+    <script>
+        $(document).ready(function () {
+            $('#emailAddress').on('input', function () {
+                var email = $(this).val();
+                var isValid = validateEmail(email);
+                if (isValid) {
+                    $('#emailError').hide();
+                } else {
+                    $('#emailError').show();
+                }
+            });
+        });
+
+        function validateEmail(email) {
+            var re = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+            return re.test(String(email).toLowerCase());
+        }
+    </script> @*email validation*@
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Add event listener to show/hide password visibility toggle icon
+            $('#password').on('input', function () {
+                var passwordField = $(this);
+                var togglePassword = $('#togglePassword');
+                if (passwordField.val().length > 0) {
+                    togglePassword.show(); // Show the eye icon if password field has input
+                } else {
+                    togglePassword.hide(); // Hide the eye icon if password field is empty
+                }
+            });
+
+            // Add event listener to toggle password visibility
+            $('#togglePassword').on('click', function () {
+                var passwordField = $('#password');
+                var type = passwordField.attr('type');
+                if (type === 'password') {
+                    passwordField.attr('type', 'text');
+                    $(this).css('background-color', 'transparent'); // Set transparent background color
+                    $(this).removeClass('fa-eye-slash').addClass('fa-eye');
+                } else {
+                    passwordField.attr('type', 'password');
+                    $(this).css('background-color', 'white'); // Set background color to white
+                    $(this).removeClass('fa-eye').addClass('fa-eye-slash');
+                }
+            });
+
+
+            // Add input event listener to validate password match
+        });
+
+        $(document).ready(function () {
+            var passwordField = $('#confirmPassword');
+            var togglePassword = $('#toggleconfirmPassword');
+
+            // Initially hide the eye icon
+            togglePassword.hide();
+
+            // Show or hide the eye icon based on password field input
+            passwordField.on('input', function () {
+                if ($(this).val().length > 0) {
+                    togglePassword.show();
+                } else {
+                    togglePassword.hide();
+                }
+            });
+
+            // Toggle password visibility
+            togglePassword.on('click', function () {
+                var type = passwordField.attr('type');
+                if (type === 'password') {
+                    passwordField.attr('type', 'text');
+                    $(this).css('background-color', 'transparent');
+                    $(this).removeClass('fa-eye-slash').addClass('fa-eye');
+                } else {
+                    passwordField.attr('type', 'password');
+                    $(this).css('background-color', 'white');
+                    $(this).removeClass('fa-eye').addClass('fa-eye-slash');
+                }
+            });
+        });
+    </script> @*eye icon*@
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var password = document.getElementById("password");
+            var confirmPassword = document.getElementById("confirmPassword");
+            var confirmPasswordError = document.getElementById("confirmPasswordError");
+
+            function validatePassword() {
+                if (password.value !== confirmPassword.value && confirmPassword.value !== "") {
+                    confirmPasswordError.style.display = "block";
+                } else {
+                    confirmPasswordError.style.display = "none";
+                }
+            }
+
+            password.addEventListener("input", validatePassword);
+            confirmPassword.addEventListener("input", validatePassword);
+        });
+    </script> @*same password in both validation*@
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var password = document.getElementById("password");
+            var passwordError = document.getElementById("passwordError");
+
+            function validatePassword() {
+                var passwordValue = password.value;
+
+                // Regular expressions for each requirement
+                var uppercaseRegex = /[A-Z]/;
+                var lowercaseRegex = /[a-z]/;
+                var numbersRegex = /\d/;
+                var specialCharsRegex = /[!@@#$%^&*(),.?":{}|<>]/;
+                var lengthRegex = /.{8,}/;
+
+                // Validation checks
+                var isValid = true;
+                if (!uppercaseRegex.test(passwordValue)) {
+                    passwordError.textContent = "Password should contain at least one uppercase letter.";
+                    isValid = false;
+                } else if (!lowercaseRegex.test(passwordValue)) {
+                    passwordError.textContent = "Password should contain at least one lowercase letter.";
+                    isValid = false;
+                } else if (!numbersRegex.test(passwordValue)) {
+                    passwordError.textContent = "Password should contain at least one number.";
+                    isValid = false;
+                } else if (!specialCharsRegex.test(passwordValue)) {
+                    passwordError.textContent = "Password should contain at least one special character.";
+                    isValid = false;
+                } else if (!lengthRegex.test(passwordValue)) {
+                    passwordError.textContent = "Password should be at least 8 characters long.";
+                    isValid = false;
+                }
+
+                // Clear error message if valid, or display error if not valid
+                if (isValid) {
+                    passwordError.textContent = "";
+                }
+            }
+
+            password.addEventListener("input", validatePassword);
+        });
+    </script>  @*validtion for password*@
+
+
+
+    <script>
+        function validatePhoneNumber(inputField) {
+            var phoneNumber = inputField.value.trim().replace(/\D/g, ''); // Trim whitespace and remove non-numeric characters
+            var errorMessage = document.getElementById("contactError");
+            var indianPhoneNumberRegex = /^[6-9]\d{9}$/;
+
+            if (phoneNumber === "") {
+                errorMessage.style.display = "none"; // Hide error message if input is empty
+            } else if (!indianPhoneNumberRegex.test(phoneNumber)) {
+                errorMessage.style.display = "block";
+            } else {
+                errorMessage.style.display = "none";
+            }
+
+            // Update the input field value with the sanitized phone number
+            inputField.value = phoneNumber;
+        }
+    </script> @*contact validation*@
+
+    <script>
+        $(document).ready(function () {
+            $('#shopName').on('input', function () {
+                var shopName = $(this).val();
+                var sanitizedShopName = sanitizeInput(shopName);
+                $(this).val(sanitizedShopName);
+            });
+        });
+
+        function sanitizeInput(input) {
+            // Replace any non-alphabetic characters with an empty string
+            return input.replace(/[^a-zA-Z]/g, '');
+        }
+    </script> @*shop name validation*@
+
+    <script>
+    $(document).ready(function () {
+        // Add input event listener to validate submission
+        $('input[type="submit"]').on('click', function (event) {
+            var inputs = $('input[type="text"], input[type="password"]');
+            var isValid = true;
+            inputs.each(function () {
+                var input = $(this);
+                var errorMessage = input.attr('data-error-message');
+                var errorElement = input.next('.error-message');
+                if (!input.val()) {
+                    isValid = false;
+                    if (!errorElement.length) {
+                        input.after('<div class="error-message">' + 'Fill this' + '</div>');
+                    }
+                } else {
+                    errorElement.remove();
+                }
+            });
+            if (!isValid) {
+                event.preventDefault(); // Prevent form submission if any field is empty
+            }
+        });
+    });
+    </script>
+    @*registering withour filling form*@
+
+
+
+</body>
+</html>

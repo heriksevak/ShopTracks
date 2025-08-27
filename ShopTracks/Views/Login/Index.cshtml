@@ -1,0 +1,118 @@
+﻿@model ShopTracks.Models.UserAccount
+@{
+    ViewBag.Title = "Index";
+}
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="~/Content/LoginStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    @using (Html.BeginForm("Login", "Login", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <div class="login-box">
+            <h2>Login</h2>
+            <form>
+                <div class="user-box">
+                    <h3>Email</h3>
+                    @Html.TextBoxFor(model => model.EmailAddress, new { @class = "form-control", id = "EmailAddress", data_error_message = "email-error-message" })
+                    @Html.ValidationMessageFor(model => model.EmailAddress, "", new { @class = "text-danger" })
+                </div>
+                <div class="user-box">
+                    <h3>Password</h3>
+                    <div style="position: relative;">
+                        @Html.PasswordFor(model => model.Password, new { @class = "form-control", id = "password", data_error_message = "password-error-message" })
+                        <i class="fa fa-eye-slash" id="togglePassword" style="position: absolute; right: 10px; top: 10px; cursor: pointer;" onclick="togglePasswordVisibility()"></i>
+                    </div>
+                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+
+                    <div id="password-error-message" class="text-danger"></div>
+                </div>
+
+
+                <button class="btn" type="submit">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    Login
+                </button>
+            </form>
+        </div>
+    }
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Add event listener to show/hide password visibility toggle icon
+            $('#password').on('input', function () {
+                var passwordField = $(this);
+                var togglePassword = $('#togglePassword');
+                if (passwordField.val().length > 0) {
+                    togglePassword.show(); // Show the eye icon if password field has input
+                } else {
+                    togglePassword.hide(); // Hide the eye icon if password field is empty
+                }
+            });
+
+
+            // Add input event listeners to validate form dynamically
+            $('input[type="text"], input[type="password"]').on('input', function () {
+                var input = $(this);
+                var errorMessageId = input.attr('data-error-message');
+                var errorMessageElement = $('#' + errorMessageId);
+
+                // Check if input is empty
+
+            });
+
+            // Add submit event listener to validate form
+            $('form').on('submit', function (event) {
+                var isValid = true;
+
+                // Check if any input is empty
+                $('input[type="text"], input[type="password"]').each(function () {
+                    var input = $(this);
+                    var errorMessageId = input.attr('data-error-message');
+                    var errorMessageElement = $('#' + errorMessageId);
+
+
+                });
+
+                // Prevent form submission if any field is empty
+                if (!isValid) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+
+    <script>
+        function togglePasswordVisibility() {
+            var passwordField = document.getElementById("password");
+            var toggleButton = document.getElementById("togglePassword");
+
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleButton.classList.remove("fa-eye-slash");
+                toggleButton.classList.add("fa-eye");
+            } else {
+                passwordField.type = "password";
+                toggleButton.classList.remove("fa-eye");
+                toggleButton.classList.add("fa-eye-slash");
+            }
+        }
+    </script>
+
+
+
+
+</body>
+</html>

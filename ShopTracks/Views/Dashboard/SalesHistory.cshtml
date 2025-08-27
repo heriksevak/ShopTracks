@@ -1,0 +1,79 @@
+﻿@model List<ShopTracks.Models.tblEntrySystem>
+
+@{
+    ViewBag.Title = "SalesHistory";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<html>
+<head>
+    <style>
+        body {
+            margin-left: 230px; /* Adjust according to the width of the sidebar */
+            padding-top: 100px; /* Adjust according to the height of the navbar */
+        }
+    </style>
+</head>
+<body>
+    <p>Select a date to view sales history:</p>
+    @using (Html.BeginForm("SalesHistory", "Dashboard"))
+    {
+        <div class="form-group">
+            @Html.Label("Select Date:")
+            <input type="date" name="selectedDate" value="@ViewBag.SelectedDate?.ToString(" yyyy-MM-dd")" class="form-control" onchange="this.form.submit()" />
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>SubProduct</th>
+                    <th>Purchase Price</th>
+                    <th>Selling Price</th>
+                    <th>Created Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var entry in Model)
+                {
+                    <tr>
+                        <td>@(entry.Product != null ? entry.Product.ProductName : "N/A")</td>
+                        <td>@(entry.SubProduct != null ? entry.SubProduct.SubProductName : "N/A")</td>
+                        <td>@entry.PurchasePrice</td>
+                        <td>@entry.SellingPrice</td>
+                        <td>@entry.CreatedDate.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+
+        <!-- Pagination -->
+        <div>
+            @if (ViewBag.TotalEntries > 10)
+            {
+                int totalPages = (int)Math.Ceiling((double)ViewBag.TotalEntries / 10);
+                int currentPage = ViewBag.PageNumber;
+
+                <ul class="pagination">
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a class="page-link" href="@Url.Action("SalesHistory", new { selectedDate = ViewBag.SelectedDate?.ToString("yyyy-MM-dd"), page = i })">@i</a>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No sales entries found for the selected date.</p>
+    }
+
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+﻿@{
+    ViewBag.Title = "PendingAmount";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            background-color: #F4F5F7;
+        }
+
+        .container {
+            padding-top: 50px;
+            padding-left: 70px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container mt-5 d-flex justify-content-center align-items-center">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card h-100 d-flex flex-column justify-content-between">
+                    <img class="card-img-top" src="~/Logo/PendingImage.jpeg" alt="Card image cap">
+                    <div class="card-body">
+                        <h5 class="card-title">Add Pending Amount</h5>
+                        <p class="card-text">Use this to add pending amounts for individuals. Keep track of pending payments efficiently.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="@Url.Action("PendingMoney","Dashboard")" class="btn btn-primary">Customer</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card h-100 d-flex flex-column justify-content-between">
+                    <img class="card-img-top" src="~/Logo/ViewPendingImage.jpg" alt="Card image cap">
+                    <div class="card-body">
+                        <h5 class="card-title">View Pending Amounts</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="@Url.Action("PendingAmountView","Dashboard")" class="btn btn-primary">Customer View</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card h-100 d-flex flex-column justify-content-between">
+                    <img class="card-img-top" src="~/Logo/CompanyAdd.jpeg" alt="Card image cap">
+                    <div class="card-body">
+                        <h5 class="card-title">Add Company Pending Amount</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="@Url.Action("CompanyMoney","Dashboard")" class="btn btn-primary">Company</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card h-100 d-flex flex-column justify-content-between">
+                    <img class="card-img-top" src="~/Logo/CompanyView.jpeg" alt="Card image cap">
+                    <div class="card-body">
+                        <h5 class="card-title">View Company pending Amount</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="@Url.Action("PendingCompanyMoneyView","Dashboard")" class="btn btn-primary">Company View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</body>
+</html>

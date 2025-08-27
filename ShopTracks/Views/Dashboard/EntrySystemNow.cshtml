@@ -1,0 +1,96 @@
+﻿@model ShopTracks.Models.tblEntrySystem
+
+@{
+    ViewBag.Title = "EntrySystemNow";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #F4F5F7;
+        }
+
+        .container {
+            padding-top: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        #ddlSubProducts {
+            min-height: 38px;
+        }
+
+        input[type="text"],
+        select.form-control {
+            border-radius: 0;
+        }
+
+        button[type="submit"] {
+            border-radius: 0;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                @using (Html.BeginForm())
+                {
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ProductID)
+                        @Html.DropDownListFor(model => model.ProductID, ViewBag.Products as SelectList, "Select a Product", new { id = "ddlProducts", @class = "form-control" })
+                    </div>
+                    <div class="form-group">
+                        <select id="ddlSubProducts" name="SubProductID" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.PurchasePrice)
+                        @Html.TextBoxFor(model => model.PurchasePrice, new { @class = "form-control", placeholder = "Enter Purchase Price" })
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.SellingPrice)
+                        @Html.TextBoxFor(model => model.SellingPrice, new { @class = "form-control", placeholder = "Enter Selling Price" })
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Submit</button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        $(function () {
+            $('#ddlProducts').change(function () {
+                var productId = $(this).val();
+                if (productId) {
+                    $.ajax({
+                        url: '@Url.Action("GetSubProducts", "Dashboard")',
+                        type: 'POST',
+                        data: { productId: productId },
+                        dataType: 'json',
+                        success: function (data) {
+                            var options = '<option value="">Select a SubProduct</option>';
+                            $.each(data, function (key, item) {
+                                options += '<option value="' + item.Value + '">' + item.Text + '</option>';
+                            });
+                            $('#ddlSubProducts').html(options);
+                        }
+                    });
+                } else {
+                    $('#ddlSubProducts').html('<option value="">Select a SubProduct</option>');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
